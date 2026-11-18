@@ -38,6 +38,7 @@ in
       steam
       ytm-rs
       flatpak
+      obsidian
     ];
 
     user = {
