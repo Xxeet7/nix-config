@@ -1,11 +1,3 @@
-let
-  # run lsp from devenv
-  enabled = {
-    enable = true;
-    package = null;
-    packageFallback = true;
-  };
-in
 {
   den.aspects.nixvim_lsp = {
     homeManager = {
@@ -13,9 +5,11 @@ in
         codelens.enable = true;
         inlayHints.enable = false;
         servers = {
-          jsonls = enabled;
-          yamlls = enabled;
-          nixd = enabled;
+          html.enable = true;
+          cssls.enable = true;
+          jsonls.enable = true;
+          yamlls.enable = true;
+          nixd.enable = true;
 
         };
       };

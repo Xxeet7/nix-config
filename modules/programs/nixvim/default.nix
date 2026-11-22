@@ -34,6 +34,8 @@
             redrawtime = 10000;
             maxmempattern = 20000;
             synmaxcol = 300;
+            foldlevel = 99;
+            foldlevelstart = 99;
 
             swapfile = false;
             updatetime = 300;
