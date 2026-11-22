@@ -5,6 +5,7 @@ in
   den.aspects."${hostName}_hardware" = {
     nixos =
       {
+        pkgs,
         config,
         lib,
         modulesPath,
@@ -53,6 +54,9 @@ in
 
         nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
         hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+        hardware.graphics.extraPackages = with pkgs; [
+          intel-media-driver
+        ];
       };
   };
 }
