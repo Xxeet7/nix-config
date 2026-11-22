@@ -39,6 +39,7 @@ in
       ytm-rs
       flatpak
       obsidian
+      thunderbird
     ];
 
     user = {
