@@ -40,6 +40,7 @@ in
       flatpak
       obsidian
       thunderbird
+      shortwave
     ];
 
     user = {
