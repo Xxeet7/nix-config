@@ -15,9 +15,6 @@
   den.default.homeManager = {
     programs.home-manager.enable = true;
     nixpkgs.config.allowUnfree = true;
-    nixpkgs.config.problems.handlers = {
-      "gtk+".broken = "warn"; # or "ignore"
-    };
   };
 
   # enable hm by default
