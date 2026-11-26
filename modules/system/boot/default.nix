@@ -24,7 +24,8 @@
           "systemd.show_status=auto"
           "rd.systemd.show_status=auto"
         ];
-        initrd.verbose = false;
+        # WARN Not used no more!
+        # initrd.verbose = false;
         consoleLogLevel = 0;
       };
     };
