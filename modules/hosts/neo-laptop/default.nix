@@ -14,6 +14,8 @@ in
       tlp
       font
       network
+
+      den.batteries.user-aspects
     ];
 
     # host NixOS configuration
