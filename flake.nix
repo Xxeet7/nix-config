@@ -15,10 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
-    mindwtr-flake = {
-      url = "github:therealgramdalf/mindwtr-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-craftapps = {
       url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,10 +24,6 @@
     nixvim.url = "github:nix-community/nixvim";
     stylix = {
       url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    ytm-rs = {
-      url = "github:grapedjuice/ytm-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

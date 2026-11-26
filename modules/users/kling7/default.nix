@@ -32,11 +32,9 @@ in
       anki
       fcitx5
       localsend
-      mindwtr
       obs
 
       steam
-      ytm-rs
       flatpak
       obsidian
       thunderbird
@@ -52,6 +50,7 @@ in
     nixos = {
       services.flatpak.packages = [
         "org.vinegarhq.Sober"
+        "tech.dongdongbh.mindwtr"
       ];
     };
 
