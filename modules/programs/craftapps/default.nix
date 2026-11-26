@@ -1,24 +1,29 @@
-{ inputs, ... }:
-{
-  flake-file.inputs = {
-    nix-craftapps = {
-      url = "github:olafkfreund/nix-craftapps";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
+_: {
   den.aspects.craftapps = {
-    homeManager = {
-      imports = [
-        (inputs.nix-craftapps.homeManagerModules.default or { })
-      ];
+    homeManager =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          # photocraft
+          # vectorcraft
+          # filmcraft
+          # lightcraft
+          pdfcraft
 
-      programs = {
-        craftapps = {
-          enable = true;
-          enableAll = true;
-        };
+          # WARN not yet in nixpkgs
+          # effectcraft
+          # anicraft
+          # designcraft
+          # figcraft
+          # texturecraft
+          # materialcraft
+
+          # soundcraft
+          wordcraft
+          deckcraft
+          # cadcraft
+          gridcraft
+        ];
       };
-    };
   };
 }
