@@ -71,6 +71,9 @@
               mini-jump2d = {
                 enable = true;
                 settings = {
+                  mappings = {
+                    start_jumping = "f";
+                  };
                   hooks = {
                     after_jump = lib.nixvim.mkRaw ''
                       	    function()
@@ -160,9 +163,34 @@
                 ];
               };
 
-              blink-ripgrep.enable = true;
-              friendly-snippets.enable = true;
-              lspkind.enable = true;
+              blink-ripgrep = {
+                enable = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
+              };
+              friendly-snippets = {
+                enable = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
+              };
+              lspkind = {
+                enable = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
+              };
+              blink-pairs = {
+                enable = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
+              };
               blink-cmp = {
                 enable = true;
                 settings = {
@@ -187,15 +215,32 @@
                       "path"
                       "snippets"
                       "buffer"
+                      "ripgrep"
                     ];
                     providers = {
                       buffer.score_offset = -7;
                       lsp.fallbacks = [ ];
                       ripgrep = {
+                        async = true;
                         module = "blink-ripgrep";
                         name = "Ripgrep";
-                        async = true;
                         score_offset = 100;
+                        opts = {
+                          prefix_min_len = 3;
+                          context_size = 5;
+                          max_filesize = "1M";
+                          project_root_marker = ".git";
+                          project_root_fallback = true;
+                          search_casing = "--ignore-case";
+                          additional_rg_options = { };
+                          fallback_to_regex_highlighting = true;
+                          ignore_paths = { };
+                          additional_paths = { };
+                          debug = false;
+                          backend = {
+                            use = "gitgrep-or-ripgrep";
+                          };
+                        };
                       };
                     };
                   };
@@ -205,68 +250,46 @@
 
               schemastore.enable = true;
 
-              dashboard = {
+              startify = {
                 enable = true;
                 settings = {
-                  theme = "doom";
-                  disable_move = true;
-                  hide = {
-                    statusline = false;
-                    tabline = false;
-                    winbar = false;
-                  };
-
-                  config = {
-                    header = [
-                      "                 .--.                   "
-                      "                 |__|                   "
-                      "                 .--.                   "
-                      "   ____     _____|  | ____     _____    "
-                      "  `.   \  .'    /|  |`.   \  .'    /    "
-                      "    `.  `'    .' |  |  `.  `'    .'     "
-                      "      '.    .'   |  |    '.    .'       "
-                      "      .'     `.  |__|    .'     `.      "
-                      "    .'  .'`.   `.      .'  .'`.   `.    "
-                      "  .'   /    `.   `.  .'   /    `.   `.  "
-                      " '----'       '----''----'       '----' "
-                      "                                        "
-                    ];
-                    center = [
-                      {
-                        icon = "󰱼 ";
-                        desc = "Seach files";
-                        key = "f";
-                        key_format = "[%s]";
-                        action = "Telescope find_files";
-                      }
-                      {
-                        icon = "󱋡 ";
-                        desc = "Seach recent (old) files";
-                        key = "o";
-                        key_format = "[%s]";
-                        action = "Telescope oldfiles";
-                      }
-                      {
-                        icon = " ";
-                        desc = "Open explorer (yazi)";
-                        key = "y";
-                        key_format = "[%s]";
-                        action = "Yazi cwd";
-                      }
-                      {
-                        icon = " ";
-                        desc = "Quit";
-                        key = "q";
-                        key_format = "[%s]";
-                        action = "quit";
-                      }
-                    ];
-                    vertical_center = true;
-                  };
+                  enable_unsafe = true;
+                  padding_left.__raw = ''
+                    (function()
+                      local content_width = 40
+                      local win_width = vim.o.columns
+                      return math.max(0, math.floor((win_width - content_width) / 2))
+                    end)()
+                  '';
+                  lists = [
+                    {
+                      type = "commands";
+                    }
+                  ];
+                  commands = [
+                    [
+                      "Find files"
+                      "Telescope find_files"
+                    ]
+                    [
+                      "Recent files"
+                      "Telescope oldfiles"
+                    ]
+                    [
+                      "Open Yazi"
+                      "Yazi cwd"
+                    ]
+                  ];
+                  custom_indices = [
+                    "a"
+                    "s"
+                    "d"
+                    "g"
+                    "h"
+                    "l"
+                  ];
                 };
               };
-
-              todo-comments.enable = true;
 
               ccc = {
                 enable = true;
@@ -276,7 +299,13 @@
                 ];
               };
 
-              faster.enable = true;
+              faster = {
+                enable = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
+              };
 
               auto-save = {
                 enable = true;
@@ -297,6 +326,10 @@
               nerdy = {
                 enable = true;
                 enableTelescope = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
               };
 
               showkeys = {
@@ -304,7 +337,13 @@
                 lazyLoad.settings.cmd = "ShowkeysToggle";
               };
 
-              neoclip.enable = true;
+              neoclip = {
+                enable = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
+              };
 
               neogit = {
                 enable = true;
@@ -328,42 +367,125 @@
               treesitter = {
                 enable = true;
                 highlight.enable = true;
-                indent.enable = true;
+                indent.enable = false;
                 folding.enable = true;
+                lazyLoad.settings.event = [
+                  "BufAdd"
+                  "BufEnter"
+                ];
               };
 
+              ts-autotag = {
+                enable = true;
+                lazyLoad.settings.event = [ "InsertEnter" ];
+              };
+
+              neotab = {
+                enable = true;
+                lazyLoad.settings.event = [ "InsertEnter" ];
+              };
+
+              gitignore = {
+                enable = true;
+                lazyLoad.settings.before.__raw = ''
+                  function()
+                    require('lz.n').trigger_load('telescope.nvim')
+                  end
+                '';
+                lazyLoad.settings.cmd = [ "Gitignore" ];
+              };
+
+              spectre = {
+                enable = true;
+              };
+
+              conflict = {
+                enable = true;
+              };
+
+              diffview = {
+                enable = true;
+              };
+
+              multicursor = {
+                enable = true;
+              };
+
+              render-markdown = {
+                enable = true;
+                lazyLoad.settings.ft = [ "markdown" ];
+              };
+
+              vim-suda = {
+                enable = true;
+                lazyLoad.settings.cmd = [
+                  "SudaRead"
+                  "SudaWrite"
+                ];
+              };
+
+              vimade = {
+                enable = true;
+                settings = {
+                  recipe = [
+                    "duo"
+                    { animate = false; }
+                  ];
+                };
+                lazyLoad.settings.event = [ "WinNew" ];
+              };
             };
 
-            extraPlugins = [
-              pkgs.vimPlugins.nvzone-typr
-              (pkgs.vimUtils.buildVimPlugin {
-                name = "floaterm";
-                src = pkgs.fetchFromGitHub {
-                  owner = "nvzone";
-                  repo = "floaterm";
-                  rev = "fc2efaf25eeefcb33177d5807c0c745e125cf293";
-                  hash = "sha256-kTjE44pp02ZEJUp42p459l4WQA8oQ9SU8AuCxXFYm/k=";
+            extraPlugins =
+              let
+                floaterm = pkgs.vimUtils.buildVimPlugin {
+                  name = "floaterm";
+                  src = pkgs.fetchFromGitHub {
+                    owner = "nvzone";
+                    repo = "floaterm";
+                    rev = "main";
+                    hash = "sha256-kTjE44pp02ZEJUp42p459l4WQA8oQ9SU8AuCxXFYm/k=";
+                  };
+                  doCheck = false;
                 };
-                doCheck = false;
-              })
-            ];
+              in
+              [
+                pkgs.vimPlugins.nvzone-typr
 
-            extraConfigLua = ''
-                      	      require("typr").setup({
-                      		      insert_on_start = true,
-                      		      })
-                      	      require("floaterm").setup({
-              			    border = true,
-                      		    size = { h = 80, w = 80 },
-                      		    mappings = {
-                      		      term = function(buf)
-                      			vim.keymap.set({ "n", "t" }, "<C-a>", function()
-                      			  require("floaterm.api").new_term()
-                      			end, { buffer = buf })
-                      		      end,
-                      		    },
-                      		  })
-            '';
+                {
+                  plugin = floaterm;
+                }
+              ];
+
+            plugins.lz-n.plugins = [
+              {
+                __unkeyed-1 = "typr";
+                lazy = true;
+                after.__raw = ''
+                  		require("typr").setup({
+                  			insert_on_start = true,
+                  		})
+                  		'';
+              }
+
+              {
+                __unkeyed-1 = "floaterm";
+                lazy = true;
+                after.__raw = ''
+                          	      require("floaterm").setup({
+                  			    border = true,
+                          		    size = { h = 80, w = 80 },
+                          		    mappings = {
+                          		      term = function(buf)
+                          			vim.keymap.set({ "n", "t" }, "<C-a>", function()
+                          			  require("floaterm.api").new_term()
+                          			end, { buffer = buf })
+                          		      end,
+                          		    },
+                          		  })
+                      		'';
+              }
+            ];
           };
       };
   };

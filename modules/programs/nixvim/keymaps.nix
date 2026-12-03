@@ -70,7 +70,7 @@
         {
           mode = [ "n" ];
           key = "<Leader>ff";
-          action = "<cmd>Telescope find_files theme=get_ivy<CR>";
+          action = "<cmd>Telescope find_files<CR>";
           options = {
             silent = true;
             desc = "Find files";
@@ -78,8 +78,17 @@
         }
         {
           mode = [ "n" ];
+          key = "<Leader>fF";
+          action = "<cmd>Telescope fd<CR>";
+          options = {
+            silent = true;
+            desc = "Find files use fd";
+          };
+        }
+        {
+          mode = [ "n" ];
           key = "<Leader>fb";
-          action = "<cmd>Telescope buffers theme=get_ivy<CR>";
+          action = "<cmd>Telescope buffers<CR>";
           options = {
             silent = true;
             desc = "Find buffers";
@@ -87,8 +96,26 @@
         }
         {
           mode = [ "n" ];
+          key = "<Leader>fd";
+          action = "<cmd>Telescope diagnostics<CR>";
+          options = {
+            silent = true;
+            desc = "Find diagnostics";
+          };
+        }
+        {
+          mode = [ "n" ];
+          key = "<Leader>fg";
+          action = "<cmd>Telescope live_grep<CR>";
+          options = {
+            silent = true;
+            desc = "Find with grep";
+          };
+        }
+        {
+          mode = [ "n" ];
           key = "<Leader>fh";
-          action = "<cmd>Telescope help_tags theme=get_ivy<CR>";
+          action = "<cmd>Telescope help_tags<CR>";
           options = {
             silent = true;
             desc = "Find vim help docs";
@@ -97,7 +124,7 @@
         {
           mode = [ "n" ];
           key = "<Leader>fk";
-          action = "<cmd>Telescope keymaps theme=get_ivy<CR>";
+          action = "<cmd>Telescope keymaps<CR>";
           options = {
             silent = true;
             desc = "Find keymaps";
@@ -105,8 +132,17 @@
         }
         {
           mode = [ "n" ];
+          key = "<Leader>fm";
+          action = "<cmd>Telescope marks<CR>";
+          options = {
+            silent = true;
+            desc = "Find marks";
+          };
+        }
+        {
+          mode = [ "n" ];
           key = "<Leader>fn";
-          action = "<cmd>Telescope nerdy theme=get_ivy<CR>";
+          action = "<cmd>Telescope nerdy<CR>";
           options = {
             silent = true;
             desc = "Find nerd icons";
@@ -115,10 +151,37 @@
         {
           mode = [ "n" ];
           key = "<Leader>fc";
-          action = "<cmd>Telescope neoclip theme=get_ivy<CR>";
+          action = "<cmd>Telescope neoclip<CR>";
           options = {
             silent = true;
             desc = "Find clipboard registers";
+          };
+        }
+        {
+          mode = [ "n" ];
+          key = "<Leader>fo";
+          action = "<cmd>Telescope oldfiles<CR>";
+          options = {
+            silent = true;
+            desc = "Find oldfiles";
+          };
+        }
+        {
+          mode = [ "n" ];
+          key = "<Leader>fr";
+          action = "<cmd>Telescope registers<CR>";
+          options = {
+            silent = true;
+            desc = "Find registers (local clipborad)";
+          };
+        }
+        {
+          mode = [ "n" ];
+          key = "<Leader>fs";
+          action = "<cmd>Telescope spell_suggest<CR>";
+          options = {
+            silent = true;
+            desc = "Find spelling suggestion";
           };
         }
 
@@ -625,7 +688,7 @@
             "x"
           ];
           key = "<leader>at";
-          action = "<cmd>Sidekick cli send { msg = '{this}' }<CR>";
+          action = "<cmd>Sidekick cli send msg='{this}'<CR>";
           options = {
             silent = true;
             desc = "Send this to sidekick";
@@ -634,7 +697,7 @@
         {
           mode = [ "n" ];
           key = "<leader>af";
-          action = "<cmd>Sidekick cli send { msg = '{file}' }<CR>";
+          action = "<cmd>Sidekick cli send msg='{file}'<CR>";
           options = {
             silent = true;
             desc = "Send this file to sidekick";
@@ -643,7 +706,7 @@
         {
           mode = [ "x" ];
           key = "<leader>av";
-          action = "<cmd>Sidekick cli send { msg = '{selection}' }<CR>";
+          action = "<cmd>Sidekick cli send msg='{selection}'<CR>";
           options = {
             silent = true;
             desc = "Send this visual selection to sidekick";
@@ -662,7 +725,270 @@
           };
         }
 
+        # spectre
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>cs";
+          action = "<cmd>lua require('spectre').toggle()<CR>";
+          options = {
+            silent = true;
+            desc = "Code search & replace";
+          };
+        }
+        {
+          mode = [
+            "v"
+          ];
+          key = "<leader>cs";
+          action = "<cmd>lua require('spectre').open_visual()<CR>";
+          options = {
+            silent = true;
+            desc = "Search & replace current word";
+          };
+        }
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>cw";
+          action = "<cmd>lua require('spectre').open_file_search()<CR>";
+          options = {
+            silent = true;
+            desc = "Search & replace current file";
+          };
+        }
+
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>ci";
+          action = "<cmd>Gitignore<CR>";
+          options = {
+            silent = true;
+            desc = "Generate gitignore template";
+          };
+        }
+
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>os";
+          action = "<cmd>Startify<CR>";
+          options = {
+            silent = true;
+            desc = "Open startify";
+          };
+        }
+
+        # CCC
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>ccp";
+          action = "<cmd>CccPick<CR>";
+          options = {
+            silent = true;
+            desc = "Pick color below or insert";
+          };
+        }
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>ccw";
+          action = "<cmd>CccConvert<CR>";
+          options = {
+            silent = true;
+            desc = "Convert color below to other format";
+          };
+        }
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>ccw";
+          action = "<cmd>CccHighlighterToggle<CR>";
+          options = {
+            silent = true;
+            desc = "Toggle color highlighting";
+          };
+        }
+
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>cfe";
+          action = "<cmd>Faster enable all<CR>";
+          options = {
+            silent = true;
+            desc = "Code features (lsp, treesitter, ...) enable";
+          };
+        }
+        {
+          mode = [
+            "n"
+          ];
+          key = "<leader>cfd";
+          action = "<cmd>Faster disable all<CR>";
+          options = {
+            silent = true;
+            desc = "Code features (lsp, treesitter, ...) disable";
+          };
+        }
+
+        # multicursor actions
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-up>";
+          action = "<cmd>lua require('multicursor-nvim').lineAddCursor(-1)<CR>";
+          options = {
+            silent = true;
+            desc = "Add cursor above";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-down>";
+          action = "<cmd>lua require('multicursor-nvim').lineAddCursor(1)<CR>";
+          options = {
+            silent = true;
+            desc = "Add cursor below";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-S-up>";
+          action = "<cmd>lua require('multicursor-nvim').lineSkipCursor(-1)<CR>";
+          options = {
+            silent = true;
+            desc = "Skip cursor above";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-S-down>";
+          action = "<cmd>lua require('multicursor-nvim').lineSkipCursor(1)<CR>";
+          options = {
+            silent = true;
+            desc = "Skip cursor below";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-n>";
+          action = "<cmd>lua require('multicursor-nvim').matchAddCursor(1)<CR>";
+          options = {
+            silent = true;
+            desc = "Add cursor by matching word/selection";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-S-n>";
+          action = "<cmd>lua require('multicursor-nvim').matchSkipCursor(1)<CR>";
+          options = {
+            silent = true;
+            desc = "Skip cursor by matching word/selection";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-p>";
+          action = "<cmd>lua require('multicursor-nvim').matchAddCursor(-1)<CR>";
+          options = {
+            silent = true;
+            desc = "Add cursor by matching word/selection (backward)";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-S-p>";
+          action = "<cmd>lua require('multicursor-nvim').matchSkipCursor(-1)<CR>";
+          options = {
+            silent = true;
+            desc = "Skip cursor by matching word/selection (backward)";
+          };
+        }
+        {
+          mode = [ "n" ];
+          key = "<M-leftmouse>";
+          action = "<cmd>lua require('multicursor-nvim').handleMouse()<CR>";
+          options = {
+            silent = true;
+            desc = "Add cursor with control + left click";
+          };
+        }
+        {
+          mode = [ "n" ];
+          key = "<M-leftdrag>";
+          action = "<cmd>lua require('multicursor-nvim').handleMouseDrag()<CR>";
+          options = {
+            silent = true;
+            desc = "Add cursors with control + left drag";
+          };
+        }
+        {
+          mode = [ "n" ];
+          key = "<M-leftrelease>";
+          action = "<cmd>lua require('multicursor-nvim').handleMouseRelease()<CR>";
+          options = {
+            silent = true;
+            desc = "Release control + left drag";
+          };
+        }
+        {
+          mode = [
+            "n"
+            "x"
+          ];
+          key = "<M-q>";
+          action = "<cmd>lua require('multicursor-nvim').toggleCursor()<CR>";
+          options = {
+            silent = true;
+            desc = "Disable/enable cursors";
+          };
+        }
+
       ];
+      programs.nixvim.extraConfigLua = ''
+        local mc = require("multicursor-nvim")
+        mc.addKeymapLayer(function(layerSet)
+          layerSet({ "n", "x" }, "<M-left>", "<cmd>lua require('multicursor-nvim').prevCursor()<CR>")
+          layerSet({ "n", "x" }, "<M-right>", "<cmd>lua require('multicursor-nvim').nextCursor()<CR>")
+          layerSet({ "n", "x" }, "<Del>", "<cmd>lua require('multicursor-nvim').deleteCursor()<CR>")
+          layerSet("n", "<esc>", "<cmd>lua if not require('multicursor-nvim').cursorsEnabled() then require('multicursor-nvim').enableCursors() else require('multicursor-nvim').clearCursors() end<CR>")
+        end)
+      '';
     };
   };
 }
