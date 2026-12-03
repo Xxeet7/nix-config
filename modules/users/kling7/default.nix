@@ -61,6 +61,8 @@ in
           proton-vpn
           android-tools
           wakatime-cli
+
+          rtk
         ];
 
         home.file."Storage".source = config.lib.file.mkOutOfStoreSymlink "/mnt/Storage";
