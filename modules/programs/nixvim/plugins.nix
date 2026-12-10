@@ -432,7 +432,9 @@
                     { animate = false; }
                   ];
                 };
-                lazyLoad.settings.event = [ "WinNew" ];
+                lazyLoad.settings.event = [
+                  "VimEnter"
+                ];
               };
             };
 
