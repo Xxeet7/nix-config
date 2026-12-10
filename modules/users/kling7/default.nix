@@ -32,6 +32,7 @@ in
       secretStore
       shell
       media
+      ai-dev
 
       # addons or softwares
       anki
@@ -63,7 +64,6 @@ in
         home.packages = with pkgs; [
           android-tools
           wakatime-cli
-          rtk
         ];
 
         home.file."Storage".source = config.lib.file.mkOutOfStoreSymlink "/mnt/Storage";
