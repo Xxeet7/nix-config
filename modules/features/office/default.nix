@@ -6,6 +6,7 @@
       onlyoffice
       # zotero
       mendeley
+      thunderbird
     ];
   };
 }

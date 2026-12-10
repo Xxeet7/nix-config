@@ -7,6 +7,7 @@
       roguelike_graphic
       pcsx2
       gamemode
+      steam
     ];
   };
 }

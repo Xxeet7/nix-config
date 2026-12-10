@@ -10,16 +10,20 @@ in
       den.batteries.primary-user
       (den.batteries.user-shell "fish")
 
+      # DE/WM + addons
       xfce
       radiotray
-
       stylix
 
+      # services
       geoclue
       redshift
       syncthing
       automatic-timezoned
+      keyd
+      flatpak
 
+      # features
       browser
       chat
       engineering
@@ -29,16 +33,14 @@ in
       shell
       media
 
+      # addons or softwares
       anki
       fcitx5
       localsend
       obs
-
-      steam
-      flatpak
       obsidian
-      thunderbird
       shortwave
+      proton-vpn
     ];
 
     user = {
@@ -47,10 +49,11 @@ in
       isNormalUser = true;
     };
 
-    nixos = {
+    nixos = _: {
       services.flatpak.packages = [
         "org.vinegarhq.Sober"
         "tech.dongdongbh.mindwtr"
+        "com.bilingify.readest"
       ];
     };
 
@@ -58,10 +61,8 @@ in
       { pkgs, config, ... }:
       {
         home.packages = with pkgs; [
-          proton-vpn
           android-tools
           wakatime-cli
-
           rtk
         ];
 
