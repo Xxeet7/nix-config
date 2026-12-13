@@ -42,6 +42,7 @@ in
       obsidian
       shortwave
       proton-vpn
+      handy
     ];
 
     user = {
