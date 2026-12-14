@@ -35,7 +35,6 @@ in
       ai-dev
 
       # addons or softwares
-      anki
       fcitx5
       localsend
       obs
@@ -56,6 +55,7 @@ in
         "org.vinegarhq.Sober"
         "tech.dongdongbh.mindwtr"
         "com.bilingify.readest"
+        "net.ankiweb.Anki"
       ];
     };
 
