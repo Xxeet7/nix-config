@@ -33,6 +33,7 @@ in
       ai-dev
 
       # addons or softwares
+      zotero
       anki
       fcitx5
       localsend
