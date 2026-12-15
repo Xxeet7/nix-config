@@ -35,6 +35,7 @@ in
       # addons or softwares
       zotero
       anki
+      btop
       fcitx5
       localsend
       obs
