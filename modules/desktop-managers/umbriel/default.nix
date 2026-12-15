@@ -36,7 +36,7 @@
           files = []
 
           [include.optional]
-          files = []
+          files = [ "outputs.toml" ]
 
           # ==============================================================================
           # General
@@ -233,6 +233,7 @@
           "Mod+Period" = { action = "spawn noctalia msg settings-toggle", repeat = false }
           "Mod+Backspace" = { action = "spawn noctalia msg bar-toggle default", repeat = false }
           "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+          "Mod+Shift+N" = { action = "spawn noctalia msg panel-toggle noctalia/notes:panel", repeat = false }
 
           # Media, volume and brightness keys from any input device, routed through the
           # Noctalia shell so its OSDs show. Safe while the session is locked.

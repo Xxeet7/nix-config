@@ -14,10 +14,20 @@
       home.packages = with pkgs; [
         luciole
       ];
+
       programs.noctalia = {
         enable = true;
         checkConfig = true;
         settings = {
+          plugins = {
+            enabled = [
+              "noctalia/kaomoji"
+              "noctalia/notes"
+              "prponkshe/umbriel-displays"
+              "tjswysqh-afk/zellij-provider"
+            ];
+          };
+
           audio = {
             enable_overdrive = true;
             spectrum_frame_rate = 30;
@@ -47,6 +57,8 @@
                 "workspaces"
                 "default_spacer"
                 "taskbar"
+                "default_spacer"
+                "bar"
               ];
             };
           };
@@ -167,6 +179,9 @@
             };
             session = {
               enabled = false;
+            };
+            bar = {
+              type = "prponkshe/umbriel-displays:bar";
             };
           };
         };
