@@ -1,15 +1,4 @@
 {
-  flake-file.inputs = {
-    noctalia-official-plugins = {
-      url = "github:noctalia-dev/official-plugins";
-      flake = false;
-    };
-    noctalia-community-plugins = {
-      url = "github:noctalia-dev/community-plugins";
-      flake = false;
-    };
-  };
-
   den.aspects.noctalia = {
     nixos = _: {
       programs.noctalia = {

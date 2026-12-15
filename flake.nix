@@ -19,14 +19,6 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     nixvim.url = "github:nix-community/nixvim";
-    noctalia-community-plugins = {
-      url = "github:noctalia-dev/community-plugins";
-      flake = false;
-    };
-    noctalia-official-plugins = {
-      url = "github:noctalia-dev/official-plugins";
-      flake = false;
-    };
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
