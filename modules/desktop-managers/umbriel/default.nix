@@ -222,6 +222,7 @@
 
           # Applications, session, and general
           "Mod+Return" = { action = "spawn alacritty", repeat = false }
+          "Mod+E" = { action = "spawn luciole", repeat = false }
           "Alt+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
           "Mod+Q" = { action = "window-close", repeat = false }
           "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }

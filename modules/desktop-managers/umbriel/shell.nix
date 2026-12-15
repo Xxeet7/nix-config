@@ -7,9 +7,13 @@
         recommendedServices.enable = false;
       };
       services.upower.enable = true;
+      services.gvfs.enable = true;
     };
 
-    homeManager = {
+    homeManager = { pkgs, ... }: {
+      home.packages = with pkgs; [
+        luciole
+      ];
       programs.noctalia = {
         enable = true;
         checkConfig = true;
