@@ -11,13 +11,11 @@ in
       (den.batteries.user-shell "fish")
 
       # DE/WM + addons
-      xfce
-      radiotray
+      umbriel
       stylix
 
       # services
       geoclue
-      redshift
       syncthing
       automatic-timezoned
       keyd
