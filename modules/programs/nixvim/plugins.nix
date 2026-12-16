@@ -436,6 +436,13 @@
                   "VimEnter"
                 ];
               };
+
+              direnv = {
+                enable = true;
+                lazyLoad.settings.event = [
+                  "VimEnter"
+                ];
+              };
             };
 
             extraPlugins =
