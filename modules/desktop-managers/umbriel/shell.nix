@@ -33,6 +33,32 @@
             spectrum_frame_rate = 30;
           };
 
+          idle = {
+            behavior_order = [
+              "screen-off"
+              "lock"
+              "lock-and-suspend"
+            ];
+            behavior = {
+              lock = {
+                action = "lock";
+                enabled = true;
+                timeout = 180;
+              };
+              lock-and-suspend = {
+                action = "suspend";
+                enabled = true;
+                lock_before_suspend = false;
+                timeout = 300;
+              };
+              screen-off = {
+                action = "screen_off";
+                enabled = true;
+                timeout = 120;
+              };
+            };
+          };
+
           bar = {
             default = {
               center = [
