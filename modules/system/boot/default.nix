@@ -8,6 +8,7 @@
             device = "nodev";
             efiSupport = true;
             useOSProber = false;
+            configurationLimit = 4;
           };
 
           efi = {
