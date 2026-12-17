@@ -25,7 +25,14 @@
               "noctalia/notes"
               "prponkshe/umbriel-displays"
               "tjswysqh-afk/zellij-provider"
+              "gabedunn/voxtype"
             ];
+          };
+
+          plugin_settings = {
+            "gabedunn/voxtype" = {
+              osd_enabled = true;
+            };
           };
 
           audio = {
