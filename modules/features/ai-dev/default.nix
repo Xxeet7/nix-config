@@ -21,6 +21,8 @@
           maki
           rtk
           skills
+          antigravity-cli
+          herdr
         ];
 
         xdg.configFile."maki/providers.toml".text = ''
