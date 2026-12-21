@@ -23,6 +23,7 @@
           skills
           antigravity-cli
           herdr
+          herdr-app
         ];
 
         xdg.configFile."maki/providers.toml".text = ''
