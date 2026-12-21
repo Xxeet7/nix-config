@@ -36,7 +36,7 @@
           files = []
 
           [include.optional]
-          files = [ "outputs.toml" ]
+          files = [ "outputs.toml", "noctalia-shaders.toml" ]
 
           # ==============================================================================
           # General

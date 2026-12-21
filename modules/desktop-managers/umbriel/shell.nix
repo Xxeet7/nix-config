@@ -27,6 +27,7 @@
               "prponkshe/umbriel-displays"
               "tjswysqh-afk/zellij-provider"
               "gabedunn/voxtype"
+              "barrulus/umbriel-shaders"
             ];
           };
 
@@ -97,6 +98,7 @@
                 "default_spacer"
                 "bar"
                 "bar_2"
+                "shaders_bar"
               ];
             };
           };
@@ -224,6 +226,9 @@
             };
             bar_2 = {
               type = "noctalia/umbriel-companion:bar";
+            };
+            shaders_bar = {
+              type = "barrulus/umbriel-shaders:shaders-bar";
             };
             input_volume = {
               show_label = false;
