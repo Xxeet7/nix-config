@@ -224,6 +224,7 @@
           "Mod+Return" = { action = "spawn alacritty", repeat = false }
           "Mod+E" = { action = "spawn luciole", repeat = false }
           "Alt+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+          "Alt+Shift+Space" = { action = "spawn noctalia msg panel-toggle launcher /win", repeat = false }
           "Mod+Q" = { action = "window-close", repeat = false }
           "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
           "Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
@@ -234,7 +235,7 @@
           "Mod+Backspace" = { action = "spawn noctalia msg bar-toggle default", repeat = false }
           "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
           "Mod+Shift+N" = { action = "spawn noctalia msg panel-toggle noctalia/notes:panel", repeat = false }
-          "Ctrl+Space" = { action = "spawn voxtype record toggle", repeat = false }
+          "Ctrl+Shift+Space" = { action = "spawn voxtype record toggle", repeat = false }
 
           # Media, volume and brightness keys from any input device, routed through the
           # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -288,7 +289,6 @@
           # Window state and layout
           "Mod+T" = { action = "window-toggle-floating", repeat = false }
           "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-          "Mod+P" = { action = "window-toggle-pinned", repeat = false }
           "Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
           "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
           "Mod+F" = { action = "window-toggle-maximize", repeat = false }
@@ -304,9 +304,12 @@
           "Mod+Shift+BracketRight" = "window-consume-from-right"
           # Needs layout.mode = "dwindle".
           # "Mod+Alt+T" = "layout-toggle-split"
-          "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
-          "Mod+Alt+Right" = "column-focus-tab-next"
-          "Mod+Alt+Left" = "column-focus-tab-previous"
+          "Mod+W" = { action = "submap window", repeat = false }
+          "submap[window],T" = { action = "column-toggle-tabbed", submap = "reset" }
+          "submap[window],P" = { action = "window-toggle-pinned", submap = "reset" }
+          "submap[window],Escape" = { action = "submap reset", repeat = false }
+          "Mod+Ctrl+Tab" = "column-focus-tab-next"
+          "Mod+Ctrl+Shift+Tab" = "column-focus-tab-previous"
           "Mod+WheelUp" = "window-focus-left"
           "Mod+WheelDown" = "window-focus-right"
           "Mod+Tab" = { action = "overview-toggle", repeat = false }
@@ -345,9 +348,11 @@
           "Mod+Ctrl+0" = { action = "screencast-clear", repeat = false }
 
           # Screenshot
-          "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-          "Shift+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
-          "Shift+Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+          "Print" = { action = "submap screencapture", repeat = false }
+          "submap[screencapture],1" = { action = "spawn noctalia msg screenshot-region", submap = "reset" }
+          "submap[screencapture],2" = { action = "spawn noctalia msg screenshot-window", submap = "reset" }
+          "submap[screencapture],3" = { action = "spawn noctalia msg screenshot-fullscreen", submap = "reset" }
+          "submap[screencapture],Escape" = { action = "submap reset", repeat = false }
 
           # Window-switcher
           "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
