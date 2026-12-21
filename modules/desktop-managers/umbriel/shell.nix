@@ -23,6 +23,7 @@
             enabled = [
               "noctalia/kaomoji"
               "noctalia/notes"
+              "noctalia/umbriel-companion"
               "prponkshe/umbriel-displays"
               "tjswysqh-afk/zellij-provider"
               "gabedunn/voxtype"
@@ -32,6 +33,9 @@
           plugin_settings = {
             "gabedunn/voxtype" = {
               osd_enabled = true;
+            };
+            "noctalia/umbriel-companion" = {
+              display_mode = "submap";
             };
           };
 
@@ -92,6 +96,7 @@
                 "taskbar"
                 "default_spacer"
                 "bar"
+                "bar_2"
               ];
             };
           };
@@ -216,6 +221,9 @@
             };
             bar = {
               type = "prponkshe/umbriel-displays:bar";
+            };
+            bar_2 = {
+              type = "noctalia/umbriel-companion:bar";
             };
             input_volume = {
               show_label = false;
