@@ -240,8 +240,11 @@
           # Noctalia shell so its OSDs show. Safe while the session is locked.
           # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
           "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+          "Shift+XF86AudioRaiseVolume" = { action = "spawn noctalia msg mic-volume-up", allow_when_locked = true }
           "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+          "Shift+XF86AudioLowerVolume" = { action = "spawn noctalia msg mic-volume-down", allow_when_locked = true }
           "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+          "Shift+XF86AudioMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
           "XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
           "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
           "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }

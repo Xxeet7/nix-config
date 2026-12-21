@@ -70,8 +70,10 @@
             default = {
               center = [
                 "nightlight"
-                "clock"
                 "caffeine"
+                "clock"
+                "input_volume"
+                "output_volume"
               ];
               concave_edge_corners = false;
               end = [
@@ -82,8 +84,6 @@
                 "network"
                 "bluetooth"
                 "default_spacer"
-                "volume"
-                "brightness"
                 "battery"
               ];
               start = [
@@ -216,6 +216,12 @@
             };
             bar = {
               type = "prponkshe/umbriel-displays:bar";
+            };
+            input_volume = {
+              show_label = false;
+            };
+            output_volume = {
+              show_label = false;
             };
           };
         };
